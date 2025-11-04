@@ -4,11 +4,16 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Storage\UserRepository;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\View;
 
 class UserController extends Controller
 {
+    public function __construct(private UserRepository $repo)
+    {
+
+    }
 
     public function showRegister()
     {
@@ -19,6 +24,6 @@ class UserController extends Controller
     {
         $user = User::factory()->make($request->request->all());
 
-        dd($user);
+        $this->repo->add($user);
     }
 }
