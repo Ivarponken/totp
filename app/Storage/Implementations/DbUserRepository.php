@@ -6,8 +6,15 @@ use App\Models\User;
 use App\Storage\UserRepository;
 
 
-class DbUserRepository implements UserRepository {
-    public function add(User $user){
+class DbUserRepository implements UserRepository
+{
+    public function add(User $user)
+    {
         $user->save();
+    }
+
+    public function getUserbyEmail(string $email): ?User
+    {
+        return User::where('email', $email)->first();
     }
 }
