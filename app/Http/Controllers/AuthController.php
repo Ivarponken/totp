@@ -33,6 +33,9 @@ class AuthController extends Controller
         $accessToken = $this->jwtService->createAccessToken($user->id);
         $refreshToken = $this->jwtService->createRefreshToken();
 
+        // Spara refresh token i databasen
+        $this->repo->saveRefreshToken($user->id, $refreshToken);
+
         $cookie = Cookie::create('refresh_token', $refreshToken, 60 * 60 * 24 * 30, 'refresh', null, true, true, false, 'lax');
 
         return response()->json([
