@@ -11,5 +11,7 @@ interface UserRepository
 
     public function getUserbyEmail(string $email): ?User;
 
-    public function saveRefreshToken(string $user_id, string $refreshToken, DateTimeInterface $expiresAt = null): void;
+    public function saveRefreshToken(string $user_id, string $refreshToken, string $expiresAt): void;
+
+    public function getUserByRefreshToken(string $refreshToken): ?User;
 }
