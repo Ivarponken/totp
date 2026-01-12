@@ -10,6 +10,10 @@ use Illuminate\Support\Carbon;
 
 class DbUserRepository implements UserRepository
 {
+    public function __construct()
+    {
+        $this->deleteExperiedTokens();
+    }
     public function add(User $user)
     {
         $user->save();
@@ -44,6 +48,17 @@ class DbUserRepository implements UserRepository
         }
 
         return User::find($record->user_id);
+    }
+
+    private function deleteExperiedTokens(): void
+    {
+        RefreshToken::where('expires', '<', date("Y-m-d H:i:s"))->delete();
+    }
+
+    public function deleteRefreshToken(string $refreshToken): void
+    {
+        $hash = hash('sha256', $refreshToken);
+        RefreshToken::where('token_hash', $hash)->delete();
     }
 }
 
