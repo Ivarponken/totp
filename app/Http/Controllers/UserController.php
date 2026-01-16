@@ -30,7 +30,15 @@ class UserController extends Controller
             $this->repo->add($user);
 
             $qr = TotpQrService::generateQrCode($user);
-            return View::make('mail', ['qr' => $qr]);
+            $content = View::make('mail', ['qr' => $qr]);
+
+            mail(
+                $user->email,
+                'Grattis till registreringen',
+                (string) $content,
+                'MIME-version:1.0 Content-type:text/html charset=UTF-8'
+            );
+            return $content;
         } catch (UniqueConstraintViolationException $e) {
             return View::make('register', ['message' => 'User email already exists']);
         }
