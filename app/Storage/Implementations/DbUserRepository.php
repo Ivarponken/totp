@@ -55,10 +55,15 @@ class DbUserRepository implements UserRepository
         RefreshToken::where('expires', '<', date("Y-m-d H:i:s"))->delete();
     }
 
-    public function deleteRefreshToken(string $refreshToken): void
+    public function deleteRefreshToken(string $refreshToken)
     {
         $hash = hash('sha256', $refreshToken);
         RefreshToken::where('token_hash', $hash)->delete();
+    }
+
+    public function deleteAllRefreshTokens(User $user)
+    {
+        RefreshToken::where('user_id', $user->id)->delete();
     }
 }
 
